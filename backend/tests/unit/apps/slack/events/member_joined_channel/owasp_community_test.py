@@ -23,8 +23,8 @@ class TestOwaspCommunity:
         result = handler.ephemeral_message_template_path
 
         assert isinstance(result, Path)
-        assert (
-            str(result) == "events/member_joined_channel/owasp_community/ephemeral_message.jinja"
+        assert result == Path(
+            "events/member_joined_channel/owasp_community/ephemeral_message.jinja"
         )
 
     def test_matcher_matches_owasp_community_channel_only(self):

@@ -48,7 +48,7 @@ class CommandBase:
             Template: The Jinja2 template object.
 
         """
-        return env.get_template(str(self.template_path))
+        return env.get_template(self.template_path.as_posix())
 
     @property
     def template_path(self) -> Path:

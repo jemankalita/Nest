@@ -50,7 +50,7 @@ class EventBase:
 
         """
         return (
-            env.get_template(str(self.direct_message_template_path))
+            env.get_template(self.direct_message_template_path.as_posix())
             if self.direct_message_template_path
             else None
         )
@@ -74,7 +74,7 @@ class EventBase:
 
         """
         return (
-            env.get_template(str(self.ephemeral_message_template_path))
+            env.get_template(self.ephemeral_message_template_path.as_posix())
             if self.ephemeral_message_template_path
             else None
         )

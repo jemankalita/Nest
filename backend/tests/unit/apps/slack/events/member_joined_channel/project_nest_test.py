@@ -21,4 +21,4 @@ class TestProjectNest:
         result = handler.ephemeral_message_template_path
 
         assert isinstance(result, Path)
-        assert str(result) == "events/member_joined_channel/project_nest/ephemeral_message.jinja"
+        assert result == Path("events/member_joined_channel/project_nest/ephemeral_message.jinja")
