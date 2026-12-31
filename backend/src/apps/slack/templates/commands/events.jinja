@@ -3,12 +3,12 @@
 *<{{ event.url }}|{{ event.name }}>*
 _{%- if event.start_date and event.end_date -%}
     {%- if event.start_date == event.end_date -%}
- {{ event.start_date.strftime('%b %-d, %Y') }}
+ {{ event.start_date.strftime('%b') }} {{ event.start_date.day }}, {{ event.start_date.year }}
     {%- else -%}
- {{ event.start_date.strftime('%b') }} {{ event.start_date.strftime('%-d') }} — {{ event.end_date.strftime('%-d') }}, {{ event.end_date.strftime('%Y') }}
+ {{ event.start_date.strftime('%b') }} {{ event.start_date.day }} — {{ event.end_date.day }}, {{ event.end_date.strftime('%Y') }}
     {%- endif -%}
 {%- else -%}
- {{ event.start_date.strftime('%b %-d, %Y') }}
+ {{ event.start_date.strftime('%b') }} {{ event.start_date.day }}, {{ event.start_date.year }}
 {%- endif %} | {{ event.location }}_
 {%- if event.description %}{{ NL }}{{ event.description }}{% endif %}{{ NL }}{%- if not loop.last %}{{ SECTION_BREAK }}{% endif %}
 {%- endfor %}
